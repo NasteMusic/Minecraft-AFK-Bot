@@ -1,3 +1,9 @@
+const http = require('http');
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('MythicPBC is running');
+}).listen(process.env.PORT || 3000, '0.0.0.0');
+
 const mineflayer = require('mineflayer');
 const config = require('./config.json');
 
