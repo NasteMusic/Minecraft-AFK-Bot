@@ -3,5 +3,6 @@
   "serverPort": 24643,
   "botUsername": "AFK_Bot",
   "botChunk": 2,
-  "botVersion": "1.21.4"
+  "botVersion": "1.21.4",
+  "botPassword": "pick-a-password"
 }
