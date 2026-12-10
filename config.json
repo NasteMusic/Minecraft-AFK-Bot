@@ -1,7 +1,7 @@
 {
-  "server": {
-    "ip": "play.mythicpbc.com",
-    "port": 24643,
-    "version": "1.21.4"
-  }
+  "serverHost": "play.mythicpbc.com",
+  "serverPort": 24643,
+  "botUsername": "AFK_Bot",
+  "botChunk": 2,
+  "botVersion": "1.21.4"
 }
