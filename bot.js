@@ -202,6 +202,25 @@ function createBot() {
     if (restEndsAt <= now) startMovement(currentBot);
   });
 
+  // AuthMe: answer the server's /register and /login prompts
+  const botPassword = process.env.BOT_PASSWORD || config.botPassword;
+  let lastAuthAt = 0;
+  currentBot.on('messagestr', (message) => {
+    if (!botPassword || ended || bot !== currentBot) return;
+    const text = message.toLowerCase();
+    if (Date.now() - lastAuthAt < 3000) return; // don't spam the prompt
+
+    if (text.includes('/register')) {
+      lastAuthAt = Date.now();
+      console.log('🔐 Registering...');
+      currentBot.chat(`/register ${botPassword} ${botPassword}`);
+    } else if (text.includes('/login')) {
+      lastAuthAt = Date.now();
+      console.log('🔐 Logging in...');
+      currentBot.chat(`/login ${botPassword}`);
+    }
+  });
+
   currentBot.on('error', (err) => {
     console.error('⚠️ Error:', err);
   });
