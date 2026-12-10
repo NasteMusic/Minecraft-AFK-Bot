@@ -1,7 +1,7 @@
-const bot = mineflayer.createBot({
-  host: 'play.mythicpbc.com',
-  port: 24643,
-  username: 'AFK_Bot',
-  auth: 'offline',      // cracked server
-  version: '1.21.4'     // pin it, don't auto-detect
-})
+{
+  "server": {
+    "ip": "play.mythicpbc.com",
+    "port": 24643,
+    "version": "1.21.4"
+  }
+}
